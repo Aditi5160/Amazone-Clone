@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Shopping site in India: Shop Online for Mobiles, Books, Watches, Shoes and More - Amazon.in</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23131921'/%3E%3Ctext x='18' y='41' font-family='Arial,sans-serif' font-weight='bold' font-size='34' fill='%23ffffff'%3Ea%3C/text%3E%3Cpath d='M16 47c10 7 23 7 33 0' stroke='%23ff9900' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M46 43l5 3-3 5' stroke='%23ff9900' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="amz-header" id="top">
+    <div class="nav-belt">
+      <!-- Official Amazon.in Logo -->
+      <a href="#home" class="nav-logo nav-link-box" id="logoBtn" aria-label="Amazon.in Home">
+        <span class="logo-wordmark">amazon</span><span class="logo-in">.in</span>
+        <svg class="logo-smile" viewBox="0 0 112 22" aria-hidden="true">
+          <path d="M4 4 C32 18, 72 18, 97 5" fill="none" stroke="#ff9900" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M91 2.5 L102 4.5 L95.5 13.5" fill="none" stroke="#ff9900" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <!-- Delivery Location -->
+      <button type="button" class="nav-location nav-link-box" id="locationBtn" title="Update delivery location">
+        <span class="nav-loc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+        </span>
+        <span class="nav-loc-text">
+          <span class="nav-line-1" id="headerDeliverTo">Delivering to Pune 411005</span>
+          <span class="nav-line-2">Update location</span>
+        </span>
+      </button>
+
+      <!-- Search Bar -->
+      <form class="nav-search" id="searchForm" autocomplete="off">
+        <div class="nav-search-scope">
+          <select id="searchCategory" aria-label="Search in category">
+            <option value="All">All</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Mobiles">Mobiles</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home & Kitchen">Home &amp; Kitchen</option>
+            <option value="Toys & Games">Toys &amp; Games</option>
+            <option value="Sports & Fitness">Sports &amp; Fitness</option>
+            <option value="Beauty">Beauty</option>
+            <option value="Books">Books</option>
+          </select>
+          <span class="scope-display" id="scopeDisplay">All ▾</span>
+        </div>
+        <div class="nav-search-field">
+          <input type="text" id="searchInput" placeholder="Search Amazon.in" aria-label="Search Amazon.in" />
+          <button type="button" class="search-clear-btn hidden" id="searchClearBtn" aria-label="Clear search">&times;</button>
+          <div class="search-suggestions hidden" id="searchSuggestions"></div>
+        </div>
+        <button type="submit" class="nav-search-submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Language Selector with crisp SVG India Flag -->
+      <div class="nav-lang nav-link-box" id="langBtn" tabindex="0" role="button" aria-label="Choose language">
+        <svg class="flag-svg" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
+          <rect width="24" height="5.33" fill="#FF9933"/>
+          <rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/>
+          <rect y="10.67" width="24" height="5.33" fill="#138808"/>
+          <circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width="0.7"/>
+          <circle cx="12" cy="8" r="0.5" fill="#000080"/>
+        </svg>
+        <span class="nav-line-2" id="currentLangLabel">EN ▾</span>
+        <div class="nav-dropdown lang-dropdown" id="langDropdown">
+          <div class="dropdown-title">Change Language</div>
+          <label><input type="radio" name="siteLang" value="EN" checked /> English - EN</label>
+          <label><input type="radio" name="siteLang" value="HI" /> हिन्दी - HI</label>
+          <label><input type="radio" name="siteLang" value="MR" /> मराठी - MR</label>
+          <label><input type="radio" name="siteLang" value="TA" /> தமிழ் - TA</label>
+          <label><input type="radio" name="siteLang" value="TE" /> తెలుగు - TE</label>
+        </div>
+      </div>
+
+      <!-- Account & Lists -->
+      <div class="nav-account nav-link-box" id="accountBtn" tabindex="0" role="button">
+        <span class="nav-line-1" id="headerUserGreeting">Hello, sign in</span>
+        <span class="nav-line-2">Account &amp; Lists ▾</span>
+        <div class="nav-dropdown account-dropdown" id="accountDropdown">
+          <div class="account-dd-header" id="accountDdHeader">
+            <button type="button" class="amz-btn amz-btn-primary full-width" id="ddSignInBtn">Sign in</button>
+            <p class="dd-sub">New customer? <a href="#" id="ddStartHere">Start here.</a></p>
+          </div>
+          <div class="account-dd-cols">
+            <div>
+              <h4>Your Lists</h4>
+              <a href="#wishlist" data-nav="wishlist">Your Wish List (<span id="ddWishlistCount">0</span>)</a>
+              <a href="#coupons" data-nav="coupons">Your Coupons</a>
+              <a href="#funzone" data-nav="funzone">Fun Zone Rewards</a>
+            </div>
+            <div>
+              <h4>Your Account</h4>
+              <a href="#orders" data-nav="orders">Your Orders</a>
+              <a href="#amazon-pay" data-nav="amazon-pay">Amazon Pay Balance</a>
+              <a href="#cart" data-nav="cart">Shopping Cart</a>
+              <a href="#" id="ddLocationLink">Manage Addresses</a>
+              <a href="#" id="ddSignOutLink" class="hidden">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Returns & Orders -->
+      <a href="#orders" class="nav-orders nav-link-box" id="ordersBtn">
+        <span class="nav-line-1">Returns</span>
+        <span class="nav-line-2">&amp; Orders</span>
+      </a>
+
+      <!-- Cart -->
+      <a href="#cart" class="nav-cart nav-link-box" id="cartBtn" aria-label="Shopping Cart">
+        <div class="cart-icon-wrap">
+          <span class="cart-count" id="headerCartCount">0</span>
+          <svg viewBox="0 0 38 30" width="38" height="28" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h5l4.2 15.5a2 2 0 0 0 2 1.5h15.5a2 2 0 0 0 1.9-1.4L34 8H9.5"/>
+            <circle cx="14.5" cy="25.5" r="2.2" fill="#fff"/>
+            <circle cx="28" cy="25.5" r="2.2" fill="#fff"/>
+          </svg>
+        </div>
+        <span class="nav-line-2 cart-word">Cart</span>
+      </a>
+    </div>
+
+    <!-- SECONDARY SUB-NAVIGATION -->
+    <nav class="nav-main" aria-label="Primary categories">
+      <button type="button" class="nav-all-btn" id="openSidebarBtn">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <span>All</span>
+      </button>
+      <div class="nav-xshop" id="subNavLinks">
+        <a href="#amazon-pay" data-nav="amazon-pay">Amazon Pay</a>
+        <a href="#cat-Mobiles" data-category="Mobiles">Mobiles</a>
+        <a href="#flights" data-nav="flights">Flights</a>
+        <a href="#deals" data-nav="deals">Today's Deals</a>
+        <a href="#coupons" data-nav="coupons">Coupons</a>
+        <a href="#new-releases" data-nav="new-releases">New Releases</a>
+        <a href="#bestsellers" data-nav="bestsellers">Bestsellers</a>
+        <a href="#cat-Fashion" data-category="Fashion">Fashion</a>
+        <a href="#cat-Electronics" data-category="Electronics">Electronics</a>
+        <a href="#cat-Computers" data-category="Computers">Computers</a>
+        <a href="#cat-Books" data-category="Books">Books</a>
+        <a href="#cat-Kindle" data-category="Kindle">Kindle eBooks</a>
+        <a href="#cat-Sports" data-category="Sports & Fitness">Sports, Fitness &amp; Outdoors</a>
+        <a href="#cat-Pet" data-category="Pet Supplies">Pet Supplies</a>
+        <a href="#cat-Home" data-category="Home & Kitchen">Home &amp; Kitchen</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN APPLICATION ROOT -->
+  <main id="appRoot" class="app-root"></main>
+
+  <!-- FOOTER -->
+  <footer class="amz-footer">
+    <button type="button" class="footer-back-to-top" id="backToTopBtn">Back to top</button>
+
+    <div class="footer-links-section">
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <h4>Get to Know Us</h4>
+          <a href="#" data-info="about">About Amazon</a>
+          <a href="#" data-info="careers">Careers</a>
+          <a href="#" data-info="press">Press Releases</a>
+          <a href="#" data-info="science">Amazon Science</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect with Us</h4>
+          <a href="#" data-info="facebook">Facebook</a>
+          <a href="#" data-info="twitter">Twitter</a>
+          <a href="#" data-info="instagram">Instagram</a>
+        </div>
+        <div class="footer-col">
+          <h4>Make Money with Us</h4>
+          <a href="#" data-info="sell">Sell on Amazon</a>
+          <a href="#" data-info="accelerator">Sell under Amazon Accelerator</a>
+          <a href="#" data-info="brand">Protect and Build Your Brand</a>
+          <a href="#" data-info="global">Amazon Global Selling</a>
+          <a href="#" data-info="supply">Supply to Amazon</a>
+          <a href="#" data-info="affiliate">Become an Affiliate</a>
+          <a href="#" data-info="fba">Fulfilment by Amazon</a>
+          <a href="#" data-info="advertise">Advertise Your Products</a>
+          <a href="#" data-info="merchant">Amazon Pay on Merchants</a>
+        </div>
+        <div class="footer-col">
+          <h4>Let Us Help You</h4>
+          <a href="#orders" data-nav="orders">Your Account</a>
+          <a href="#orders" data-nav="orders">Returns Centre</a>
+          <a href="#" data-info="recalls">Recalls and Product Safety Alerts</a>
+          <a href="#" data-info="protection">100% Purchase Protection</a>
+          <a href="#" data-info="app">Amazon App Download</a>
+          <a href="#" data-info="help">Help</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-locale-bar">
+      <a href="#home" class="footer-logo" id="footerLogoBtn">
+        <span class="logo-wordmark">amazon</span>
+        <svg class="logo-smile" viewBox="0 0 90 18" aria-hidden="true">
+          <path d="M4 4 C26 16, 60 16, 80 5" fill="none" stroke="#ff9900" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M75 2 L84 4 L79 12" fill="none" stroke="#ff9900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <div class="footer-locale-pills">
+        <button type="button" class="locale-pill" id="footerLangBtn">🌐 <span id="footerLangText">English</span> ⇅</button>
+        <button type="button" class="locale-pill" id="footerCountryBtn">
+          <svg class="flag-svg" viewBox="0 0 24 16" width="18" height="12" aria-hidden="true">
+            <rect width="24" height="5.33" fill="#FF9933"/>
+            <rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/>
+            <rect y="10.67" width="24" height="5.33" fill="#138808"/>
+            <circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width="0.7"/>
+          </svg>
+          India
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-services-grid">
+        <a href="#cat-Books" data-category="Books"><strong>AbeBooks</strong><span>Books, art<br>&amp; collectibles</span></a>
+        <a href="#" data-info="aws"><strong>Amazon Web Services</strong><span>Scalable Cloud<br>Computing Services</span></a>
+        <a href="#cat-Kindle" data-category="Kindle"><strong>Audible</strong><span>Download<br>Audio Books</span></a>
+        <a href="#" data-info="imdb"><strong>IMDb</strong><span>Movies, TV<br>&amp; Celebrities</span></a>
+        <a href="#cat-Fashion" data-category="Fashion"><strong>Shopbop</strong><span>Designer<br>Fashion Brands</span></a>
+        <a href="#deals" data-nav="deals"><strong>Amazon Business</strong><span>Everything For<br>Your Business</span></a>
+        <a href="#cat-Electronics" data-category="Electronics"><strong>Amazon Music</strong><span>Stream millions of<br>songs</span></a>
+      </div>
+      <div class="footer-legal">
+        <div class="legal-links">
+          <a href="#" data-info="conditions">Conditions of Use &amp; Sale</a>
+          <a href="#" data-info="privacy">Privacy Notice</a>
+          <a href="#" data-info="ads">Interest-Based Ads</a>
+        </div>
+        <p>© 1996-2026, Amazon.com, Inc. or its affiliates</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OUT SIDEBAR MENU ("All") -->
+  <div class="sidebar-backdrop hidden" id="sidebarBackdrop"></div>
+  <aside class="amz-sidebar hidden" id="amzSidebar" aria-label="All categories menu">
+    <div class="sidebar-header">
+      <span class="sidebar-avatar">👤</span>
+      <span id="sidebarGreeting">Hello, sign in</span>
+      <button type="button" class="sidebar-close" id="closeSidebarBtn" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="sidebar-body">
+      <div class="sidebar-section">
+        <h3>Trending</h3>
+        <a href="#bestsellers" data-nav="bestsellers">Bestsellers</a>
+        <a href="#new-releases" data-nav="new-releases">New Releases</a>
+        <a href="#deals" data-nav="deals">Black Friday Deals</a>
+        <a href="#funzone" data-nav="funzone">Fun Zone Spin &amp; Win</a>
+      </div>
+      <div class="sidebar-section">
+        <h3>Digital Content and Devices</h3>
+        <a href="#cat-Devices" data-category="Amazon Devices">Echo &amp; Alexa</a>
+        <a href="#cat-Devices" data-category="Amazon Devices">Fire TV</a>
+        <a href="#cat-Kindle" data-category="Kindle">Kindle E-Readers &amp; eBooks</a>
+      </div>
+      <div class="sidebar-section">
+        <h3>Shop by Category</h3>
+        <a href="#cat-Mobiles" data-category="Mobiles">Mobiles, Computers</a>
+        <a href="#cat-Electronics" data-category="Electronics">TV, Appliances, Electronics</a>
+        <a href="#cat-Fashion" data-category="Fashion">Men's &amp; Women's Fashion</a>
+        <a href="#cat-Home" data-category="Home & Kitchen">Home, Kitchen, Pets</a>
+        <a href="#cat-Beauty" data-category="Beauty">Beauty &amp; Personal Care</a>
+        <a href="#cat-Sports" data-category="Sports & Fitness">Sports, Fitness &amp; Outdoors</a>
+        <a href="#cat-Toys" data-category="Toys & Games">Toys, Baby Products</a>
+        <a href="#cat-Books" data-category="Books">Books</a>
+      </div>
+      <div class="sidebar-section">
+        <h3>Programs &amp; Features</h3>
+        <a href="#amazon-pay" data-nav="amazon-pay">Amazon Pay</a>
+        <a href="#coupons" data-nav="coupons">Coupons</a>
+        <a href="#flights" data-nav="flights">Flight Tickets</a>
+        <a href="#wishlist" data-nav="wishlist">Your Wish List</a>
+        <a href="#orders" data-nav="orders">Your Orders</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SLIDE-OUT CART DRAWER -->
+  <div class="drawer-backdrop hidden" id="cartDrawerBackdrop"></div>
+  <aside class="cart-drawer hidden" id="cartDrawer" aria-label="Quick Cart">
+    <div class="cart-drawer-header">
+      <h3>Shopping Cart</h3>
+      <button type="button" class="drawer-close" id="closeCartDrawerBtn" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+  </aside>
+
+  <!-- REUSABLE MODAL CONTAINER -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="amz-modal" id="amzModal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="amz-toast hidden" id="amzToast"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
