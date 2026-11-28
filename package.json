@@ -1,0 +1,9 @@
+{
+  "name": "amazon-in-clone",
+  "version": "1.0.0",
+  "description": "Working Amazon.in Clone with Black Friday Hero Carousel, Deal Grids, Search & Filters, Cart, Checkout, Orders, and Fun Zone Spin Wheel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
